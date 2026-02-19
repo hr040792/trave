@@ -1,0 +1,39 @@
+// Prisma schema for Servi Travels
+// Uses SQLite by default (works locally without setup)
+// For MySQL: change provider to "mysql" and set DATABASE_URL
+// For PostgreSQL: change provider to "postgresql" and set DATABASE_URL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Booking {
+  id              String   @id @default(cuid())
+  pickupLocation  String
+  dropLocation    String
+  date            String
+  time            String
+  vehicle         String
+  name            String
+  phone           String
+  message         String?
+  createdAt       DateTime @default(now())
+
+  @@map("Booking")
+}
+
+model Contact {
+  id          String   @id @default(cuid())
+  name        String
+  phone       String
+  serviceType String
+  message     String?
+  createdAt   DateTime @default(now())
+
+  @@map("contact")
+}

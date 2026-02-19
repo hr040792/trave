@@ -1,0 +1,26 @@
+1) Open PowerShell
+2) Go to project folder
+cd "C:\Users\hr040\OneDrive\Desktop\travel"
+cd "C:\Users\hr040\OneDrive\Desktop\travel"
+3) Install dependencies (only first time / after changes)
+npm install
+npm install
+4) Setup database (only first time / after schema changes)
+Make sure you have .env in the root with:
+DATABASE_URL="file:./dev.db"
+ADMIN_TOKEN="change-me"
+DATABASE_URL="file:./dev.db"ADMIN_TOKEN="change-me"
+Then run:
+npx prisma generate
+npx prisma db push
+npx prisma generatenpx prisma db push
+5) Start the server
+npm run dev
+npm run dev
+6) Open the URL shown in terminal
+Example: http://localhost:3001
+How to restart the server (manual)
+In the terminal running npm run dev, press Ctrl + C
+Then run:
+npm run dev
+npm run dev
